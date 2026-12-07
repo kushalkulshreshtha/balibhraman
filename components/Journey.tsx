@@ -11,7 +11,8 @@ export default function Journey({ tier, title, base = "ubud" }: { tier: Tier; ti
     <div className="journey">
       <div className="journey-map">
         <p className="eyebrow">{tier.name} itinerary · {xps.length + 2} days</p>
-        <h2>{title}</h2>
+        <h3 style={{ fontSize: "1.6rem" }}>{tier.name}: {tier.tagline}</h3>
+        {title && <p className="lead">{title}</p>}
         <BaliMap stops={stops} />
         <p className="meta">Route is indicative. Your driver plans the day around traffic, tides and temple ceremony times.</p>
       </div>

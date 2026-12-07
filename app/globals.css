@@ -568,3 +568,13 @@ img, svg { max-width: 100%; }
 .tier .ticks { align-content: start; }
 .theme-adventure .section.alt .tiers-note, .theme-adventure .section.alt .hotel-toggle span { color: #c9d2cb; }
 .theme-adventure .section.alt .hotel-toggle span.active { color: var(--accent); }
+
+/* Package plan tabs */
+.jtabs { display: flex; justify-content: center; gap: .4rem; margin: 1.2rem auto 2rem; background: #fff; border-radius: 999px; padding: .35rem; width: fit-content; box-shadow: var(--shadow); }
+.jtabs button { border: 0; background: none; padding: .6rem 1.4rem; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; color: var(--muted); }
+.jtabs button.on { background: var(--accent); color: #fff; }
+.plan-link { background: none; border: 0; padding: 0; margin: 0 0 1rem; font: inherit; font-size: .9rem; font-weight: 700; color: var(--accent); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.theme-canggu-party .jtabs { background: #241640; }
+.theme-canggu-party .jtabs button { color: #a99cc4; }
+.theme-canggu-party .jtabs button.on { color: #fff; }
+.theme-adventure .jtabs button.on, .theme-adventure .jtabs button { text-transform: uppercase; letter-spacing: .04em; }

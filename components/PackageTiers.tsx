@@ -5,6 +5,7 @@ import { formatInr, toInr } from "@/lib/currency";
 import { waLink } from "@/lib/site";
 import CustomiseButton from "./CustomiseButton";
 import HotelToggle from "./HotelToggle";
+import PlanLink from "./PlanLink";
 
 export default function PackageTiers({ tiers, theme, rate, baseName }: { tiers: Tier[]; theme: string; rate: number; baseName: string }) {
   return (
@@ -29,9 +30,10 @@ export default function PackageTiers({ tiers, theme, rate, baseName }: { tiers: 
               <li>Airport pickup and drop</li>
               {t.perks.map((p) => <li key={p}>{p}</li>)}
             </ul>
+            <PlanLink tier={t.name} />
             <div className="tier-ctas">
               <a className="btn btn-wa" target="_blank" rel="noopener" href={waLink(`Om Swastyastu! I'd like the ${theme} ${t.name} package (${tot.days} days, approx ${formatInr(inr)} for 2 with hotel, or ${formatInr(inrBare)} without). My dates are: `)}>Book on WhatsApp</a>
-              <CustomiseButton slugs={t.slugs} stay={t.stay} />
+              <CustomiseButton slugs={t.slugs} stay={t.stay} tier={t.name} />
             </div>
           </article>
         );

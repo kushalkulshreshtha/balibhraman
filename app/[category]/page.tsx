@@ -7,6 +7,7 @@ import { packages, themeBase } from "@/lib/packages";
 import { computeTrip } from "@/lib/pricing";
 import PackageTiers from "@/components/PackageTiers";
 import Journey from "@/components/Journey";
+import JourneyTabs from "@/components/JourneyTabs";
 import TripBuilder from "@/components/TripBuilder";
 import AgencyCompare from "@/components/AgencyCompare";
 import { getIdrPerInr } from "@/lib/currency";
@@ -133,7 +134,10 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="section">
         <div className="container">
-          <Journey tier={signature} title={t.journey} base={themeBase[c.key]} />
+          <div className="center"><p className="eyebrow">Day-by-day plans</p><h2>{t.journey}</h2></div>
+          <JourneyTabs names={tiers.map((x) => x.name)} initial={Math.max(0, tiers.indexOf(signature))}>
+            {tiers.map((x) => <Journey key={x.name} tier={x} title="" base={themeBase[c.key]} />)}
+          </JourneyTabs>
         </div>
       </section>
 
