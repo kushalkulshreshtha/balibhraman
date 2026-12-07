@@ -11,6 +11,7 @@ const links = [
   { href: "/culture", label: "Culture" },
   { href: "/relax", label: "Relax" },
   { href: "/canggu-party", label: "Parties" },
+  { href: "/bali-private-driver", label: "Private Cab" },
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "Our Story" },
 ];

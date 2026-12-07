@@ -26,6 +26,7 @@ export default function Footer() {
               {categories.map((c) => (
                 <li key={c.key}><Link href={`/${c.key}`}>{c.name} in Bali</Link></li>
               ))}
+              <li><Link href="/bali-private-driver">Private cab and driver</Link></li>
             </ul>
           </div>
           <div>

@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, getCategory } from "@/lib/categories";
-import { byCategory } from "@/lib/experiences";
+import { byCategory, experiences, getExperience, type Experience } from "@/lib/experiences";
+import { packages } from "@/lib/packages";
+import { computeTrip } from "@/lib/pricing";
+import PackageTiers from "@/components/PackageTiers";
+import Journey from "@/components/Journey";
+import TripBuilder from "@/components/TripBuilder";
+import AgencyCompare from "@/components/AgencyCompare";
 import { getIdrPerInr } from "@/lib/currency";
 import ExperienceCard from "@/components/ExperienceCard";
-import EnquiryForm from "@/components/EnquiryForm";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import Photo from "@/components/Photo";
@@ -34,6 +39,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const heroPhoto = { dharma: "kecakTorches", adventure: "atv", honeymoon: "baturSunrise", culture: "lempuyang", relax: "petals", "canggu-party": "poolParty" } as const;
 
+const copy: Record<string, { tiers: string; journey: string; builder: string; cta: string }> = {
+  dharma: { tiers: "Choose your Dharma Yatra", journey: "Seven days walking with Bali's gods", builder: "Build your own yatra", cta: "Plan my Dharma Yatra" },
+  adventure: { tiers: "Pick your level of thrill", journey: "Volcano to reef in one trip", builder: "Build your adventure", cta: "Build my adventure" },
+  honeymoon: { tiers: "Honeymoon packages, priced honestly", journey: "Your honeymoon, day by day", builder: "Design your honeymoon", cta: "Design our honeymoon" },
+  culture: { tiers: "Culture trips for curious Indians", journey: "Temples, crafts and kitchens", builder: "Build your culture trip", cta: "Build my culture trip" },
+  relax: { tiers: "Slow down, the Bali way", journey: "A week to reset", builder: "Build your wellness trip", cta: "Build my wellness trip" },
+  "canggu-party": { tiers: "Party packages for your gang", journey: "The Canggu weekend, sorted", builder: "Build your party trip", cta: "Plan our party trip" },
+};
+
 const parallels = [
   { india: "Gayatri Mantra", bali: "Puja Trisandhya", note: "Balinese pray three times a day, and the prayer opens with the Gayatri Mantra." },
   { india: "Diwali & Dussehra", bali: "Galungan", note: "The victory of dharma over adharma, celebrated with tall bamboo penjor in every street." },
@@ -50,9 +64,13 @@ export default async function CategoryPage({ params }: Props) {
   if (!c) notFound();
   const rate = await getIdrPerInr();
   const items = byCategory(c.key);
+  const tiers = packages[c.key];
+  const signature = tiers.find((t) => t.name === "Signature") ?? tiers[0];
+  const t = copy[c.key];
+  const builderXps = experiences.map(({ slug, title, priceIdr, priceUnit, duration, category }) => ({ slug, title, priceIdr, priceUnit, duration, category }));
 
   return (
-    <>
+    <div className={`theme theme-${c.key}`} style={{ ["--accent" as string]: c.accent }}>
       {c.key === "dharma" || c.key === "canggu-party" ? (
         <section className="motion-hero">
           <span className="ph"><Photo k={heroPhoto[c.key]} priority sizes="100vw" /></span>
@@ -80,7 +98,7 @@ export default async function CategoryPage({ params }: Props) {
             <p className="eyebrow" style={{ color: "#ffd68a" }}>{c.key === "dharma" ? "Our signature experience" : "Canggu after dark"}</p>
             <h1>{c.h1}</h1>
             <p className="lead hinglish" style={{ color: "#fff" }}>{c.hinglish}</p>
-            <a className="btn btn-primary" href="#plan">{c.key === "dharma" ? "Plan my Dharma Yatra" : "Plan our party trip"}</a>
+            <div className="cta-row"><a className="btn btn-primary" href="#packages">See packages</a><a className="btn btn-glass" href="#builder">{copy[c.key].cta}</a></div>
           </div>
         </section>
       ) : (
@@ -91,16 +109,37 @@ export default async function CategoryPage({ params }: Props) {
             <p className="eyebrow" style={{ color: "#ffd68a" }}>{c.name} in Bali</p>
             <h1>{c.h1}</h1>
             <p className="lead hinglish" style={{ color: "#fff" }}>{c.hinglish}</p>
-            <a className="btn btn-primary" href="#plan">Get a free plan</a>
+            <div className="cta-row"><a className="btn btn-primary" href="#packages">See packages</a><a className="btn btn-glass" href="#builder">{copy[c.key].cta}</a></div>
           </div>
         </section>
       )}
 
+      <section className="section intro-band">
+        <div className="container prose">
+          {c.intro.map((p, i) => <p key={i} className={i === 0 ? "lead" : ""}>{p}</p>)}
+        </div>
+      </section>
+
+      <section className="section alt" id="packages">
+        <div className="container">
+          <div className="center">
+            <p className="eyebrow">Packages · prices for 2 with stay and airport transfers</p>
+            <h2>{t.tiers}</h2>
+            <p className="lead" style={{ marginInline: "auto" }}>One honest ₹ total, no hidden &ldquo;per person on twin sharing&rdquo; maths. Pay in Bali, in IDR, after you confirm on WhatsApp.</p>
+          </div>
+          <PackageTiers tiers={tiers} theme={c.name} rate={rate} />
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
-          <div className="prose">
-            {c.intro.map((p, i) => <p key={i} className={i === 0 ? "lead" : ""}>{p}</p>)}
-          </div>
+          <Journey tier={signature} title={t.journey} />
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
+          <h2 className="center">All {c.name.toLowerCase()} experiences</h2>
           <div className="grid-cards">
             {items.map((xp) => <ExperienceCard key={xp.slug} xp={xp} rate={rate} />)}
           </div>
@@ -108,7 +147,7 @@ export default async function CategoryPage({ params }: Props) {
       </section>
 
       {c.key === "dharma" && (
-        <section className="section alt">
+        <section className="section">
           <div className="container center">
             <p className="eyebrow">Same roots, different branches</p>
             <h2>What you&apos;ll recognise from home</h2>
@@ -127,12 +166,34 @@ export default async function CategoryPage({ params }: Props) {
       )}
 
       {c.key === "adventure" && (
-        <section className="section alt">
+        <section className="section">
           <div className="container"><AtvRoute /></div>
         </section>
       )}
 
-      <section className={`section ${c.key === "adventure" ? "" : "alt"}`}>
+      <section className="section builder-band" id="builder">
+        <span id="plan" />
+        <div className="container">
+          <div className="center">
+            <p className="eyebrow">Trip builder</p>
+            <h2>{t.builder}</h2>
+            <p className="lead" style={{ marginInline: "auto" }}>Add or remove experiences, pick your stay and see the price change live. Send it to our executive on WhatsApp in one tap.</p>
+          </div>
+          <TripBuilder all={builderXps} themeKey={c.key} themeName={c.name} initial={signature.slugs} initialStay={signature.stay} rate={rate} />
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
+          <div className="center">
+            <p className="eyebrow">Why book local</p>
+            <h2>BaliBhraman vs a big-agency package</h2>
+          </div>
+          <AgencyCompare />
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container prose">
           {c.guide.map((g) => (
             <div key={g.heading}>
@@ -143,22 +204,10 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section alt">
         <div className="container">
           <h2 className="center">{c.name} in Bali: FAQs</h2>
           <Faq items={c.faqs} />
-        </div>
-      </section>
-
-      <section className="section" id="plan">
-        <div className="container">
-          <div className="enquiry">
-            <div>
-              <h2>Plan your Bali {c.name.toLowerCase()} with a local</h2>
-              <p className="lead">Tell us your dates and we&apos;ll send a plan and exact quote on WhatsApp.</p>
-            </div>
-            <EnquiryForm />
-          </div>
         </div>
       </section>
 
@@ -178,9 +227,21 @@ export default async function CategoryPage({ params }: Props) {
               name: c.h1,
               itemListElement: items.map((xp, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/experiences/${xp.slug}`), name: xp.title })),
             },
+            ...tiers.map((tier) => {
+              const xs = tier.slugs.map(getExperience).filter(Boolean) as Experience[];
+              const tot = computeTrip({ xps: xs, travellers: 2, stay: tier.stay, airport: true });
+              return {
+                "@type": "TouristTrip",
+                name: `Bali ${c.name} ${tier.name} package: ${tier.tagline}`,
+                url: absoluteUrl(`/${c.key}#packages`),
+                touristType: "Indian travellers",
+                itinerary: { "@type": "ItemList", itemListElement: xs.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/experiences/${x.slug}`), name: x.title })) },
+                offers: { "@type": "Offer", price: tot.total, priceCurrency: "IDR", description: `Approx price for 2 travellers, ${tot.days} days` },
+              };
+            }),
           ],
         }}
       />
-    </>
+    </div>
   );
 }
