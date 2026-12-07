@@ -49,7 +49,8 @@ export async function POST(req: Request) {
       fetch(process.env.ENQUIRY_WEBHOOK_URL, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(lead),
+        body: JSON.stringify({ ...lead, secret: process.env.ENQUIRY_WEBHOOK_SECRET || "" }),
+        redirect: "follow",
       })
     );
   }
