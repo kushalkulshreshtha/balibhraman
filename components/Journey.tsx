@@ -4,9 +4,9 @@ import type { Tier } from "@/lib/packages";
 import { getExperience, type Experience } from "@/lib/experiences";
 import type { PlaceKey } from "@/lib/places";
 
-export default function Journey({ tier, title }: { tier: Tier; title: string }) {
+export default function Journey({ tier, title, base = "ubud" }: { tier: Tier; title: string; base?: "ubud" | "canggu" }) {
   const xps = tier.slugs.map(getExperience).filter(Boolean) as Experience[];
-  const stops: PlaceKey[] = ["airport", "ubud", ...xps.map((x) => x.place), "airport"];
+  const stops: PlaceKey[] = ["airport", base, ...xps.flatMap((x) => [x.place, base] as PlaceKey[]), "airport"];
   return (
     <div className="journey">
       <div className="journey-map">
@@ -16,7 +16,7 @@ export default function Journey({ tier, title }: { tier: Tier; title: string }) 
         <p className="meta">Route is indicative. Your driver plans the day around traffic, tides and temple ceremony times.</p>
       </div>
       <ol className="journey-days">
-        <li className="jday plain"><span className="dnum">Day 1</span><div><h3>Arrive, Om Swastyastu!</h3><p>Private airport pickup with a name board, local SIM, drive to Ubud and check in.</p></div></li>
+        <li className="jday plain"><span className="dnum">Day 1</span><div><h3>Arrive, Om Swastyastu!</h3><p>Private airport pickup with a name board, local SIM, drive to {base === "canggu" ? "Canggu" : "Ubud"} and check in. This is your base for the whole trip.</p></div></li>
         {xps.map((x, i) => (
           <li key={x.slug} className="jday">
             <span className="dnum">Day {i + 2}</span>

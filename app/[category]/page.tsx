@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, getCategory } from "@/lib/categories";
 import { byCategory, experiences, getExperience, type Experience } from "@/lib/experiences";
-import { packages } from "@/lib/packages";
+import { packages, themeBase } from "@/lib/packages";
 import { computeTrip } from "@/lib/pricing";
 import PackageTiers from "@/components/PackageTiers";
 import Journey from "@/components/Journey";
@@ -123,17 +123,17 @@ export default async function CategoryPage({ params }: Props) {
       <section className="section alt" id="packages">
         <div className="container">
           <div className="center">
-            <p className="eyebrow">Packages · prices for 2 with stay and airport transfers</p>
+            <p className="eyebrow">All-inclusive packages · prices for 2</p>
             <h2>{t.tiers}</h2>
-            <p className="lead" style={{ marginInline: "auto" }}>One honest ₹ total, no hidden &ldquo;per person on twin sharing&rdquo; maths. Pay in Bali, in IDR, after you confirm on WhatsApp.</p>
+            <p className="lead" style={{ marginInline: "auto" }}>One honest ₹ total, no hidden &ldquo;per person on twin sharing&rdquo; maths. Flip the switch to see prices with or without the hotel.</p>
           </div>
-          <PackageTiers tiers={tiers} theme={c.name} rate={rate} />
+          <PackageTiers tiers={tiers} theme={c.name} rate={rate} baseName={themeBase[c.key] === "canggu" ? "Canggu" : "Ubud"} />
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <Journey tier={signature} title={t.journey} />
+          <Journey tier={signature} title={t.journey} base={themeBase[c.key]} />
         </div>
       </section>
 

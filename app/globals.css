@@ -553,3 +553,18 @@ img, svg { max-width: 100%; }
   .fare-tabs button { padding: .8rem .6rem; }
   .fare-tabs button small { display: none; }
 }
+
+/* Hotel on/off switch for packages */
+.hotel-toggle { display: flex; justify-content: center; align-items: center; gap: .8rem; margin: 1.6rem 0 .4rem; font-weight: 700; font-size: .95rem; }
+.hotel-toggle span { opacity: .5; transition: opacity .2s; }
+.hotel-toggle span.active { opacity: 1; color: var(--accent); }
+.hotel-toggle button { position: relative; width: 58px; height: 32px; border-radius: 999px; border: 0; background: #cfc6b4; cursor: pointer; transition: background .2s; }
+.hotel-toggle button[aria-checked="true"] { background: var(--accent); }
+.hotel-toggle button i { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.hotel-toggle button[aria-checked="true"] i { transform: translateX(26px); }
+.hotel-wrap[data-hotel="on"] .no-hotel, .hotel-wrap[data-hotel="off"] .with-hotel { display: none; }
+.tiers-note { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1.4rem; }
+.theme-canggu-party .tiers-note { color: #a99cc4; }
+.tier .ticks { align-content: start; }
+.theme-adventure .section.alt .tiers-note, .theme-adventure .section.alt .hotel-toggle span { color: #c9d2cb; }
+.theme-adventure .section.alt .hotel-toggle span.active { color: var(--accent); }

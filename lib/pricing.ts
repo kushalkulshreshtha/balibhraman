@@ -5,9 +5,10 @@ export type PricedXp = Pick<Experience, "slug" | "title" | "priceIdr" | "priceUn
 export type StayLevel = "none" | "comfort" | "pool" | "luxe";
 export const stays: Record<StayLevel, { label: string; note: string; idrPerRoomNight: number }> = {
   none: { label: "I'll book my own stay", note: "Transfers and experiences only", idrPerRoomNight: 0 },
-  comfort: { label: "Comfort", note: "Boutique hotel in Ubud with pool and breakfast", idrPerRoomNight: 1200000 },
-  pool: { label: "Private pool villa", note: "Your own pool villa in Ubud's jungle", idrPerRoomNight: 3000000 },
-  luxe: { label: "Luxe", note: "Luxury villa with butler and jungle view", idrPerRoomNight: 6000000 },
+  // Partner-hotel rates are estimates worked out from our team's 2026 hotel packages; confirm with the team.
+  comfort: { label: "Boutique villa", note: "Villa with spa and breakfast, e.g. JJ Villa & Spa Ubud", idrPerRoomNight: 1200000 },
+  pool: { label: "Private pool villa", note: "Your own pool villa with breakfast", idrPerRoomNight: 3000000 },
+  luxe: { label: "Jungle resort", note: "Luxury resort and spa, e.g. Tejaprana Resort Ubud", idrPerRoomNight: 5000000 },
 };
 
 export const AIRPORT_PICKUP_IDR = 500000;

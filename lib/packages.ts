@@ -1,6 +1,8 @@
 import type { CategoryKey } from "./experiences";
 import type { StayLevel } from "./pricing";
 
+export const themeBase: Record<CategoryKey, "ubud" | "canggu"> = { dharma: "ubud", adventure: "ubud", honeymoon: "ubud", culture: "ubud", relax: "ubud", "canggu-party": "canggu" };
+
 export type Tier = { name: "Classic" | "Signature" | "Luxe"; tagline: string; slugs: string[]; stay: StayLevel; perks: string[] };
 
 export const packages: Record<CategoryKey, Tier[]> = {
