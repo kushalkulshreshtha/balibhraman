@@ -261,7 +261,7 @@ export const categories: Category[] = [
     name: "Parties",
     emoji: "🎉",
     h1: "Canggu Party Guide: Beach Clubs, Nightlife & Villa Parties",
-    hinglish: "Din mein dharma, raat mein Canggu. Balance zaroori hai!",
+    hinglish: "Din mein relax, raat mein party. Balance zaroori hai!",
     seoTitle: "Canggu Party Guide for Indians: Beach Clubs, Nightlife & Villa Pool Parties",
     description:
       "Party in Canggu, Bali with a local: beach club sunset sessions, nightlife with a safe driver home, and private villa pool parties for bachelor and birthday groups from India. Approx prices in INR, book on WhatsApp.",

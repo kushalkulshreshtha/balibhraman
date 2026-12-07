@@ -58,7 +58,7 @@ export default async function Home() {
               <span className="ph"><Photo k="poolSunset" sizes="(max-width: 860px) 100vw, 40vw" /></span>
               <div className="inner">
                 <p className="eyebrow" style={{ color: "#ffd68a" }}>Canggu after dark</p>
-                <h2 style={{ color: "#fff" }}>Din mein dharma, raat mein party</h2>
+                <h2 style={{ color: "#fff" }}>Din mein relax, raat mein party</h2>
                 <p>Beach club sunsets, nightlife with a safe ride home, villa pool parties.</p>
                 <span className="btn btn-ghost">See Canggu parties →</span>
               </div>
