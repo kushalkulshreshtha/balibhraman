@@ -18,8 +18,8 @@ export const revalidate = 43200;
 const catScene = { dharma: "kecak", adventure: "atv", honeymoon: "swing", culture: "temple", relax: "spa", "canggu-party": "party" } as const;
 
 const homeFaqs = [
-  { q: "Who will I be travelling with?", a: "Yasa, a Balinese local from Ubud with over 10 years in tourism, or a driver-guide from his trusted circle of family and friends. You get their WhatsApp before you land." },
-  { q: "How do I pay? Do you take advance?", a: "You confirm your plan on WhatsApp and pay in Indonesian Rupiah directly to Yasa or the local host, in cash or by bank transfer. We do not take online card payments. For busy dates or villas, a small deposit may be requested to hold your booking." },
+  { q: "Who will I be travelling with?", a: "A Balinese driver-guide from our local team in Ubud, with over 10 years in Bali tourism behind us. You get their WhatsApp before you land." },
+  { q: "How do I pay? Do you take advance?", a: "You confirm your plan on WhatsApp and pay in Indonesian Rupiah directly to our local team or host, in cash or by bank transfer. We do not take online card payments. For busy dates or villas, a small deposit may be requested to hold your booking." },
   { q: "Why are prices shown in rupees?", a: "To make planning easy. We convert the Rupiah price at today's exchange rate and round up. The final quote is in IDR and depends on your dates, group size and hotel location." },
   { q: "Can you arrange veg, Jain or no-onion-no-garlic food?", a: "Yes. Tell us once and we pass it to every restaurant, villa and activity kitchen on your trip." },
   { q: "Do you help with visa, SIM and airport pickup?", a: "Yes. We send you the official e-VOA and tourist levy links, meet you at arrivals with a name board, help you get a local SIM and drive you to your hotel." },
@@ -154,8 +154,8 @@ export default async function Home() {
           <div className="portrait">
             <div>
               <p style={{ fontSize: "3rem", margin: 0 }}>🙏</p>
-              <p className="display" style={{ fontSize: "1.6rem", margin: ".4rem 0" }}>Meet Yasa</p>
-              <p style={{ opacity: 0.85 }}>Driver, guide and friend from Ubud. (Real photo coming soon.)</p>
+              <p className="display" style={{ fontSize: "1.6rem", margin: ".4rem 0" }}>Meet our local team</p>
+              <p style={{ opacity: 0.85 }}>Drivers, guides and friends from Ubud. (Real photos coming soon.)</p>
             </div>
           </div>
           <Reveal>
@@ -166,8 +166,8 @@ export default async function Home() {
               Balinese drivers, guides, healers and spa therapists who actually make your trip special often get the smallest share.
             </p>
             <p>
-              BaliBhraman is a small community project to change that. You plan directly with <strong>Yasa</strong>, an Ubud local with
-              more than a decade in tourism, and his network of trusted local families. You pay them directly, in Bali.
+              BaliBhraman is a small community project to change that. You plan directly with <strong>our local team in Ubud</strong>, with
+              more than a decade in tourism, and a network of trusted local families. You pay them directly, in Bali.
             </p>
             <p className="hinglish">Aapki chhutti, unki rozi. Dono ka fayda.</p>
             <Link className="btn btn-dark" href="/about">Read our story</Link>
@@ -188,7 +188,7 @@ export default async function Home() {
             <div>
               <p className="eyebrow" style={{ color: "var(--marigold)" }}>Free trip plan</p>
               <h2>Tell us your dates, we&apos;ll plan your Bali</h2>
-              <p className="lead">Fill this in 30 seconds. WhatsApp opens with your details ready to send to Yasa. He replies with a day-by-day plan and an exact quote.</p>
+              <p className="lead">Fill this in 30 seconds. WhatsApp opens with your details ready to send to our executive, who replies with a day-by-day plan and an exact quote.</p>
               <p className="hinglish" style={{ color: "#ffd68a" }}>Koi advance nahi. Koi hidden charges nahi.</p>
             </div>
             <EnquiryForm />

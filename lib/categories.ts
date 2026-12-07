@@ -27,7 +27,7 @@ export const categories: Category[] = [
     accent: "#a63c1f",
     intro: [
       "Nearly nine in ten Balinese are Hindu. Their dharma came from India nearly two thousand years ago, travelled through Java, and blossomed on this island into something both familiar and beautifully different. Here, the Ramayana is danced at sunset on a clifftop, the Gayatri Mantra opens the daily Trisandhya prayer, and every home has a family temple where offerings are made three times a day.",
-      "Most tourists see this from the outside. On a Dharma Yatra with us, you take part. Yasa and his family are Balinese Hindus from Ubud. They dress you in temple clothes, teach you to make an offering, explain the mantras and take you to pray beside them. For Indian travellers, it often feels less like sightseeing and more like a homecoming.",
+      "Most tourists see this from the outside. On a Dharma Yatra with us, you take part. Our host families are Balinese Hindus from Ubud. They dress you in temple clothes, teach you to make an offering, explain the mantras and take you to pray beside them. For Indian travellers, it often feels less like sightseeing and more like a homecoming.",
       "This is what makes BaliBhraman different. No agency can offer it, because it isn't a product. It's an invitation into a family's spiritual life.",
     ],
     guide: [
@@ -65,7 +65,7 @@ export const categories: Category[] = [
     faqs: [
       { q: "Is Bali Hindu?", a: "Yes. About 87% of Bali's people follow Balinese Hinduism (Agama Hindu Dharma), which shares roots with Indian Hinduism, including Shiva, Vishnu, Brahma, the Ramayana, the Mahabharata and the Gayatri Mantra." },
       { q: "What time is the Kecak dance at Uluwatu?", a: "The Kecak fire dance at Uluwatu Temple usually starts at sunset, around 6 PM, and lasts about an hour. Arrive by 5:30 PM for good seats. Your driver handles tickets." },
-      { q: "Can non-Balinese join a temple ceremony?", a: "Yes, as a guest of a local family and in proper temple dress. Yasa's family will guide you through every step." },
+      { q: "Can non-Balinese join a temple ceremony?", a: "Yes, as a guest of a local family and in proper temple dress. Your host family will guide you through every step." },
       { q: "When is Galungan?", a: "Galungan follows the 210-day Pawukon calendar. Upcoming dates are 13 January 2027 and 11 August 2027, with Kuningan ten days later." },
       { q: "Can I do melukat at Tirta Empul if I'm not Balinese?", a: "Yes. Visitors may join in a sarong and follow the guide's order of fountains. Hindus from India often find it deeply moving." },
     ],
@@ -82,8 +82,8 @@ export const categories: Category[] = [
     accent: "#e8692c",
     intro: [
       "Most Indian travellers come to Bali for the beaches and leave talking about the adventure. Riding a quad bike through mud and under a waterfall, standing on top of a live volcano as the sun rises, or floating above coral in the calm bays of Amed: these are the moments that end up on your phone wallpaper.",
-      "Every adventure on this page is run by Yasa, an Ubud local with more than ten years in Bali tourism, and the small operators he has worked with for years. You get a private car and driver who speaks Hindi-friendly English, the same safety standards as the big agencies, and prices that go to Balinese families instead of a middleman.",
-      "All prices are shown in approximate Indian Rupees so you can plan your budget. You pay in Indonesian Rupiah directly to Yasa or the local operator, in cash or by bank transfer, after you are happy with the plan.",
+      "Every adventure on this page is run by our local team in Ubud, with more than ten years in Bali tourism, and small operators we have worked with for years. You get a private car and driver who speaks Hindi-friendly English, the same safety standards as the big agencies, and prices that go to Balinese families instead of a middleman.",
+      "All prices are shown in approximate Indian Rupees so you can plan your budget. You pay in Indonesian Rupiah directly to our local team or operator, in cash or by bank transfer, after you are happy with the plan.",
     ],
     guide: [
       {
@@ -120,7 +120,7 @@ export const categories: Category[] = [
       { q: "How fit do I need to be for the Mount Batur trek?", a: "Average fitness is enough. The climb is about 2 hours uphill on loose gravel. Guides go at your pace. If you have knee or heart problems, choose the sunrise jeep instead." },
       { q: "Can non-swimmers snorkel in Amed?", a: "Yes. Life jackets are provided and the local guide stays next to non-swimmers. The coral and shipwreck are in shallow, calm water." },
       { q: "Is vegetarian food available on adventure tours?", a: "Yes. We inform every kitchen in advance about veg, Jain or no-onion-no-garlic meals." },
-      { q: "How do I pay?", a: "You confirm on WhatsApp and pay in Indonesian Rupiah (cash or bank transfer) directly to Yasa or the local operator. We do not take card payments online." },
+      { q: "How do I pay?", a: "You confirm on WhatsApp and pay in Indonesian Rupiah (cash or bank transfer) directly to our local team or operator. We do not take card payments online." },
     ],
   },
   {
@@ -135,7 +135,7 @@ export const categories: Category[] = [
     accent: "#d94f7a",
     intro: [
       "Bali is the most popular honeymoon destination for Indian couples, and for good reason: it is a short flight away, the visa is easy, the food can be fully vegetarian, and the island feels both exotic and familiar, with temples, flowers and incense everywhere.",
-      "The problem is that most honeymoon packages put you in a big tour bus with forty other couples. Our honeymoon experiences are private. Yasa, a local from Ubud, drives you himself or sends a trusted family driver, and plans each day around the two of you.",
+      "The problem is that most honeymoon packages put you in a big tour bus with forty other couples. Our honeymoon experiences are private. A local driver from Ubud drives you himself or sends a trusted family driver, and plans each day around the two of you.",
       "Prices are shown in approximate Indian Rupees per couple. You confirm everything on WhatsApp and pay in Rupiah directly to the local people who host you.",
     ],
     guide: [
@@ -153,7 +153,7 @@ export const categories: Category[] = [
       {
         heading: "Ubud or the beach? Why not both",
         body: [
-          "Ubud is jungle, rice fields, private pool villas and quiet mornings. The south (Seminyak, Uluwatu, Nusa Dua) is beaches, sunsets and nightlife. Most couples are happiest with three or four nights in Ubud followed by two nights near the beach. Yasa can arrange the transfer between them with stops along the way.",
+          "Ubud is jungle, rice fields, private pool villas and quiet mornings. The south (Seminyak, Uluwatu, Nusa Dua) is beaches, sunsets and nightlife. Most couples are happiest with three or four nights in Ubud followed by two nights near the beach. We can arrange the transfer between them with stops along the way.",
         ],
       },
       {
@@ -183,7 +183,7 @@ export const categories: Category[] = [
     accent: "#c9962b",
     intro: [
       "Bali is the only Hindu-majority island in Indonesia, and for Indian visitors that changes everything. You will see offerings of flowers and incense on every doorstep, hear prayers that start with 'Om', and find Ganesha, Saraswati and Vishnu carved into temple gates. Balinese Hinduism grew from the same roots as ours and then took its own beautiful shape over a thousand years.",
-      "Our culture experiences are hosted by Balinese Hindus, not by tour companies. Yasa grew up in this tradition. He can explain why the temples have split gates, what the daily canang offering means, and how to take part in a ceremony respectfully.",
+      "Our culture experiences are hosted by Balinese Hindus, not by tour companies. Our team grew up in this tradition. They can explain why the temples have split gates, what the daily canang offering means, and how to take part in a ceremony respectfully.",
       "You will also get the fun side of culture: shopping where the locals shop, eating proper veg Balinese food and cooking it yourself in a family kitchen.",
     ],
     guide: [
@@ -216,7 +216,7 @@ export const categories: Category[] = [
     ],
     faqs: [
       { q: "Can Indians take part in the Tirta Empul purification?", a: "Yes. Visitors of any faith may join the melukat if they wear a sarong and follow the guide. Hindus often find it deeply moving." },
-      { q: "What is a Balinese healer (balian)?", a: "A traditional village healer who performs blessings, energy work and water cleansing. Yasa works with healers he personally trusts." },
+      { q: "What is a Balinese healer (balian)?", a: "A traditional village healer who performs blessings, energy work and water cleansing. We work with healers we personally trusts." },
       { q: "Is Besakih the same as the Gates of Heaven?", a: "No. Besakih is the Mother Temple complex on Mount Agung. The Gates of Heaven is Lempuyang Temple, about an hour away. Our East Bali tour covers both." },
       { q: "Is Bali vegetarian friendly?", a: "Yes. Tempe, tofu and vegetable dishes are part of daily Balinese food, and Ubud has many Indian restaurants." },
     ],
@@ -269,7 +269,7 @@ export const categories: Category[] = [
     intro: [
       "Canggu is Bali's coolest coastal village: surf breaks, rice fields squeezed between cafes, and some of Asia's best beach clubs on Berawa and Batu Bolong beaches. By sunset the DJs start, and by midnight the bars of Batu Bolong are buzzing.",
       "Indian groups love Canggu for bachelor trips, birthdays and friends' getaways. The tricky parts are knowing which venue suits your crowd, booking tables on busy nights, and getting everyone home safely. That's where a local host helps.",
-      "Your driver is someone Yasa knows personally, waits for you all night and drops everyone home. No scooter rides after drinks, no haggling with strangers at 2 AM.",
+      "Your driver is someone our team knows personally, waits for you all night and drops everyone home. No scooter rides after drinks, no haggling with strangers at 2 AM.",
     ],
     guide: [
       {

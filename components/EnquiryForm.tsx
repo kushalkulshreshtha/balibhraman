@@ -26,7 +26,7 @@ export default function EnquiryForm({ preset }: { preset?: string }) {
     };
 
     const text =
-      `Om Swastyastu Yasa! 🙏\n` +
+      `Om Swastyastu! 🙏\n` +
       `I'm ${data.name}${data.city ? ` from ${data.city}` : ""}.\n` +
       (data.experience ? `Interested in: ${data.experience}\n` : "") +
       (data.interests.length ? `Looking for: ${data.interests.join(", ")}\n` : "") +
@@ -47,7 +47,7 @@ export default function EnquiryForm({ preset }: { preset?: string }) {
     return (
       <div>
         <h3>Dhanyavaad! 🙏</h3>
-        <p>WhatsApp should have opened with your trip details. Just press send. Yasa usually replies within a few hours (Bali is 2.5 hours ahead of India).</p>
+        <p>WhatsApp should have opened with your trip details. Just press send. Our executive usually replies within a few hours (Bali is 2.5 hours ahead of India).</p>
       </div>
     );
 
@@ -109,7 +109,7 @@ export default function EnquiryForm({ preset }: { preset?: string }) {
         <button className="btn btn-wa" type="submit" disabled={status === "sending"}>
           💬 Send my plan on WhatsApp
         </button>
-        <p className="note">No payment now. Yasa replies with a plan and an exact quote in IDR. You pay in Bali, directly to local hosts.</p>
+        <p className="note">No payment now. Our executive replies with a plan and an exact quote in IDR. You pay in Bali, directly to local hosts.</p>
       </div>
     </form>
   );

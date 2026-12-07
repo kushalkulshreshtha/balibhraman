@@ -41,7 +41,7 @@ export default async function GuidePage({ params }: Props) {
             </div>
           ))}
           <p className="callout">
-            Planning a trip? <a href={waLink(`Om Swastyastu! I read your guide "${g.title}" and have a question:`)} target="_blank" rel="noopener">Ask Yasa on WhatsApp</a> or{" "}
+            Planning a trip? <a href={waLink(`Om Swastyastu! I read your guide "${g.title}" and have a question:`)} target="_blank" rel="noopener">Ask our executive on WhatsApp</a> or{" "}
             <Link href="/#plan">get a free trip plan</Link>.
           </p>
         </article>

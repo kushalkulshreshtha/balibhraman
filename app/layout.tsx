@@ -56,7 +56,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": ["TravelAgency", "LocalBusiness"],
             "@id": absoluteUrl("/#business"),
             name: site.name,
-            alternateName: site.host.business,
             url: site.url,
             description: site.tagline,
             telephone: `+${site.contact.whatsapp}`,

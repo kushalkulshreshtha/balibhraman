@@ -67,7 +67,7 @@ export const guides: Guide[] = [
       {
         heading: "Money: Rupiah, cards and cash",
         body: [
-          "The currency is the Indonesian Rupiah (IDR). ₹1 is roughly IDR 190, so IDR 100,000 is about ₹525. Carry a forex card or international debit card for ATM withdrawals, and some cash for markets and small warungs. On our site, prices are shown in approximate Rupees for planning. You pay in Rupiah directly to Yasa or the local host.",
+          "The currency is the Indonesian Rupiah (IDR). ₹1 is roughly IDR 190, so IDR 100,000 is about ₹525. Carry a forex card or international debit card for ATM withdrawals, and some cash for markets and small warungs. On our site, prices are shown in approximate Rupees for planning. You pay in Rupiah directly to our local team or host.",
         ],
       },
       {

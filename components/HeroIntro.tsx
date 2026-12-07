@@ -119,11 +119,11 @@ export default function HeroIntro() {
         <p className="meaning">🙏 &nbsp;May peace and goodness come from God&nbsp; · &nbsp;Bali&apos;s way of saying Namaste</p>
         <h1 className="hero-h">Bali tours for Indian travellers, run by real Balinese families</h1>
         <p className="hero-sub">
-          Private drivers, veg-friendly food, honest prices in ₹. Every booking goes straight to local people like Yasa in Ubud,
+          Private drivers, veg-friendly food, honest prices in ₹. Every booking goes straight to local families in Ubud,
           not to a big agency.
         </p>
         <div className="ctas">
-          <a className="btn btn-wa" href={waLink("Om Swastyastu Yasa! I'm planning a Bali trip from India. Can you help?")} target="_blank" rel="noopener">
+          <a className="btn btn-wa" href={waLink("Om Swastyastu! I'm planning a Bali trip from India. Can you help?")} target="_blank" rel="noopener">
             💬 Plan on WhatsApp
           </a>
           <Link className="btn btn-ghost" href="#experiences">

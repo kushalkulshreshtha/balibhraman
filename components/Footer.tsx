@@ -12,7 +12,7 @@ export default function Footer() {
             <h4>BaliBhraman</h4>
             <p>
               A community project connecting Indian travellers with Balinese drivers, guides, healers and spa owners. Your money goes
-              to local families. Hosted by {site.host.name} from {site.host.base}.
+              to local families. Hosted by a local team in {site.host.base}.
             </p>
             <p>
               <a href={waLink("Om Swastyastu!")} target="_blank" rel="noopener">WhatsApp {site.contact.whatsappDisplay}</a>
@@ -37,7 +37,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Follow Yasa</h4>
+            <h4>Follow us</h4>
             <ul>
               <li><a href={site.contact.instagram} target="_blank" rel="noopener">Instagram</a></li>
               <li><a href={site.contact.youtube} target="_blank" rel="noopener">YouTube</a></li>

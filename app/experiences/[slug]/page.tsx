@@ -38,7 +38,7 @@ export default async function ExperiencePage({ params }: Props) {
   const rate = await getIdrPerInr();
   const inr = toInr(xp.priceIdr, rate);
   const related = byCategory(xp.category).filter((e) => e.slug !== xp.slug).slice(0, 3);
-  const waText = `Om Swastyastu Yasa! I'm interested in "${xp.title}". My dates are: `;
+  const waText = `Om Swastyastu! I'm interested in "${xp.title}". My dates are: `;
 
   return (
     <>
@@ -108,7 +108,7 @@ export default async function ExperiencePage({ params }: Props) {
           <div className="enquiry">
             <div>
               <h2>Book {xp.title}</h2>
-              <p className="lead">Send your dates and hotel area. Yasa confirms availability and the exact price on WhatsApp.</p>
+              <p className="lead">Send your dates and hotel area. Our executive confirms availability and the exact price on WhatsApp.</p>
             </div>
             <EnquiryForm preset={xp.title} />
           </div>
@@ -136,7 +136,7 @@ export default async function ExperiencePage({ params }: Props) {
                 priceCurrency: "IDR",
                 availability: "https://schema.org/InStock",
                 url: absoluteUrl(`/experiences/${xp.slug}`),
-                seller: { "@type": "Organization", name: site.host.business },
+                seller: { "@type": "Organization", name: site.name },
               },
             },
             {

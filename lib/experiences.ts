@@ -8,7 +8,7 @@ export type Experience = {
   hinglish: string;
   summary: string;
   duration: string;
-  /** Approximate price in IDR. Yasa confirms final quote on WhatsApp. */
+  /** Approximate price in IDR. Our executive confirms final quote on WhatsApp. */
   priceIdr: number;
   priceUnit: "per person" | "per couple" | "per car" | "per group";
   pickup: string;
@@ -60,7 +60,7 @@ export const experiences: Experience[] = [
     seoTitle: "Join a Balinese Hindu Temple Ceremony (Odalan) with a Local Family",
     hinglish: "Tourist ban ke nahi, parivaar ka hissa ban ke puja karo.",
     summary:
-      "Every Balinese temple celebrates its anniversary (odalan) with music, dance and towering fruit offerings. Yasa's family dresses you in traditional kebaya or udeng and kamen, teaches you to make a canang offering, and takes you to pray alongside the village. The priest blesses you with holy water and rice grains on the forehead, just like tilak and akshat back home.",
+      "Every Balinese temple celebrates its anniversary (odalan) with music, dance and towering fruit offerings. Our host family dresses you in traditional kebaya or udeng and kamen, teaches you to make a canang offering, and takes you to pray alongside the village. The priest blesses you with holy water and rice grains on the forehead, just like tilak and akshat back home.",
     duration: "Half day (timed to the ceremony calendar)",
     priceIdr: 900000,
     priceUnit: "per person",
@@ -72,7 +72,7 @@ export const experiences: Experience[] = [
       "Gamelan music and sacred dances",
     ],
     itinerary: [
-      { time: "Morning", text: "Visit Yasa's family compound, dress up in temple clothes" },
+      { time: "Morning", text: "Visit your host family's compound, dress up in temple clothes" },
       { time: "+1 hr", text: "Learn to make canang sari offerings with the women of the family" },
       { time: "+2 hrs", text: "Walk to the village temple, join the prayer (Trisandhya and mantras)" },
       { time: "+3 hrs", text: "Holy water and rice blessing from the pemangku (priest)" },
@@ -130,7 +130,7 @@ export const experiences: Experience[] = [
       "Veg lunch option at the base camp",
     ],
     itinerary: [
-      { time: "08:00", text: "Hotel pickup in a private AC car with Yasa or a family driver" },
+      { time: "08:00", text: "Hotel pickup in a private AC car with your local driver-guide" },
       { time: "09:30", text: "Safety briefing and practice lap at base camp" },
       { time: "09:45", text: "Rice terrace and jungle trail, river crossing, tunnel, waterfall (about 1.5 to 2 hours)" },
       { time: "11:45", text: "Hot shower, change and lunch" },
@@ -319,7 +319,7 @@ export const experiences: Experience[] = [
     seoTitle: "Bali Honeymoon Villa with Floating Breakfast & Flower Bath | Ubud",
     hinglish: "Pool mein breakfast, phoolon wala bath. Shaadi ke baad yahi toh chahiye.",
     summary:
-      "Yasa books hand-picked private pool villas in Ubud from local owners. Your night comes with a honeymoon bed decoration, a flower bath, a candlelight dinner and the famous floating breakfast in your own pool.",
+      "We book hand-picked private pool villas in Ubud from local owners. Your night comes with a honeymoon bed decoration, a flower bath, a candlelight dinner and the famous floating breakfast in your own pool.",
     duration: "1 night (add more nights on request)",
     priceIdr: 5500000,
     priceUnit: "per couple",
@@ -394,7 +394,7 @@ export const experiences: Experience[] = [
     seoTitle: "Balinese Healing Ceremony in Ubud | Traditional Balian Healer",
     hinglish: "Mann ki shanti, ek asli Balinese healer ke saath.",
     summary:
-      "Meet a traditional healer (balian) in a family compound near Ubud for a private blessing, energy reading and water cleansing ceremony. Yasa works with trusted local healers, so you get the real thing, not a show.",
+      "Meet a traditional healer (balian) in a family compound near Ubud for a private blessing, energy reading and water cleansing ceremony. We work with trusted local healers, so you get the real thing, not a show.",
     duration: "Half day (4 hours)",
     priceIdr: 1200000,
     priceUnit: "per person",
@@ -606,7 +606,7 @@ export const experiences: Experience[] = [
       { time: "02:00", text: "Driver drops everyone home" },
     ],
     includes: ["Private car and driver for 6 hours", "Venue suggestions"],
-    indianTouch: "Girls' trip? Your driver is someone Yasa knows personally.",
+    indianTouch: "Girls' trip? Your driver is someone our team knows personally.",
     scene: "party",
   },
   {

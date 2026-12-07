@@ -15,19 +15,19 @@ export default function About() {
         <p className="eyebrow">Our story</p>
         <h1>Om Swasthe Astu. Welcome to a Bali that belongs to the Balinese.</h1>
         <p className="lead">
-          BaliBhraman started as a friendship between an Indian traveller and a Balinese driver named Yasa. After one trip it was
+          BaliBhraman started as a friendship between an Indian traveller and a Balinese driver from Ubud. After one trip it was
           obvious: the best parts of Bali were the people, and they deserved more of the money tourists spend.
         </p>
-        <h2>Who is Yasa?</h2>
+        <h2>Who are we?</h2>
         <p>
-          Yasa was born and raised in Ubud and has worked in Bali tourism for over ten years as a driver, tour guide and trip
-          organiser. He runs {site.host.business} and works with a close circle of local families: drivers, temple guides,
-          village healers, cooks and spa therapists.
+          A small team of Balinese locals born and raised in Ubud, with more than ten years in Bali tourism as drivers, tour guides
+          and trip organisers. We work with a close circle of local families: drivers, temple guides, village healers, cooks and
+          spa therapists.
         </p>
         <h2>How it works</h2>
         <p>
-          1. You browse experiences here and send your dates on WhatsApp. 2. Yasa replies with a plan and an exact quote in Indonesian
-          Rupiah. 3. You pay in Bali, directly to the people who host you. No agency in the middle, no online card payments.
+          1. You browse experiences here and send your dates on WhatsApp. 2. Our executive replies with a plan and an exact quote in
+          Indonesian Rupiah. 3. You pay in Bali, directly to the people who host you. No agency in the middle, no online card payments.
         </p>
         <h2>Why &quot;Bhraman&quot;?</h2>
         <p>
