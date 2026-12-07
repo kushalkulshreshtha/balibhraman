@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Experience } from "@/lib/experiences";
 import { formatInr, toInr } from "@/lib/currency";
-import SceneArt from "./SceneArt";
+import Photo from "./Photo";
 
 export default function ExperienceCard({ xp, rate }: { xp: Experience; rate: number }) {
   return (
     <Link href={`/experiences/${xp.slug}`} className="card">
-      <SceneArt scene={xp.scene} className="art" title={xp.title} />
+      <span className="ph"><Photo k={xp.photo} /></span>
       <div className="body">
         <span className="tag">{xp.category}</span>
         <h3>{xp.title}</h3>

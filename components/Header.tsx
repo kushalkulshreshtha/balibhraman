@@ -5,7 +5,7 @@ import { useState } from "react";
 import { waLink } from "@/lib/site";
 
 const links = [
-  { href: "/dharma", label: "🕉️ Dharma" },
+  { href: "/dharma", label: "Dharma" },
   { href: "/adventure", label: "Adventure" },
   { href: "/honeymoon", label: "Honeymoon" },
   { href: "/culture", label: "Culture" },

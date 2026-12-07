@@ -1,3 +1,5 @@
+import type { PhotoKey } from "./photos";
+
 export type CategoryKey = "dharma" | "adventure" | "honeymoon" | "culture" | "relax" | "canggu-party";
 
 export type Experience = {
@@ -17,6 +19,7 @@ export type Experience = {
   includes: string[];
   indianTouch: string;
   featured?: boolean;
+  photo: PhotoKey;
   scene: "kecak" | "ceremony" | "party" | "atv" | "batur" | "sea" | "river" | "swing" | "villa" | "temple" | "water" | "market" | "spa" | "cliff";
 };
 
@@ -51,6 +54,7 @@ export const experiences: Experience[] = [
     includes: ["Private car and driver", "Kecak ticket", "Temple entry and sarong", "Story briefing"],
     indianTouch: "Same Ramayana, Balinese style. Watch Hanuman set Lanka on fire right in front of you.",
     featured: true,
+    photo: "kecakHanuman",
     scene: "kecak",
   },
   {
@@ -81,6 +85,7 @@ export const experiences: Experience[] = [
     includes: ["Temple clothes to wear", "Offerings", "Family host", "Transfers in Ubud", "Donation to the temple"],
     indianTouch: "Women should not attend while menstruating, as per local custom. We plan around your dates privately.",
     featured: true,
+    photo: "procession",
     scene: "ceremony",
   },
   {
@@ -107,6 +112,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car for 10 hours", "Guide", "Offerings and sarong", "Entry fees"],
     indianTouch: "Feels like a mini teerth yatra, done in one day.",
+    photo: "ulunDanu",
     scene: "water",
   },
 
@@ -140,6 +146,7 @@ export const experiences: Experience[] = [
     includes: ["Private car and driver", "ATV ride (single)", "Safety gear", "Lunch", "Shower and towel", "Mineral water"],
     indianTouch: "We tell the kitchen in advance for veg, Jain or no-onion-no-garlic lunch.",
     featured: true,
+    photo: "atv",
     scene: "atv",
   },
   {
@@ -171,6 +178,7 @@ export const experiences: Experience[] = [
     includes: ["Private car and driver", "Certified trekking guide", "Torch", "Summit breakfast", "Entry fee", "Water"],
     indianTouch: "Veg breakfast on request. We bring Parle-G style biscuits and ORS for the climb if you want.",
     featured: true,
+    photo: "baturSunrise",
     scene: "batur",
   },
   {
@@ -202,6 +210,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car and driver for 10 hours", "Snorkel set and life jacket", "Local snorkel guide", "Entrance fees"],
     indianTouch: "Veg-friendly lunch spot. Life jackets for everyone, so non-swimmers are fine.",
+    photo: "snorkel",
     scene: "sea",
   },
   {
@@ -226,6 +235,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car", "Rafting with guide", "Safety gear", "Lunch", "Shower and towel"],
     indianTouch: "Buffet has veg dishes. Tell us about Jain needs and we call ahead.",
+    photo: "river",
     scene: "river",
   },
   {
@@ -252,6 +262,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Return fast boat", "Island car and driver", "Mainland transfers", "Entrance fees", "Lunch"],
     indianTouch: "Roads are bumpy: we keep motion-sickness tablets in the car.",
+    photo: "kelingking",
     scene: "cliff",
   },
 
@@ -285,6 +296,7 @@ export const experiences: Experience[] = [
     includes: ["Private car and driver", "Private 4x4 jeep", "Picnic breakfast", "Photos on your phone", "Entry fees"],
     indianTouch: "Perfect for couples who want the sunrise without the 2-hour climb.",
     featured: true,
+    photo: "baturSunrise",
     scene: "batur",
   },
   {
@@ -310,6 +322,7 @@ export const experiences: Experience[] = [
     includes: ["Private car", "Swing package for two", "Dress rental", "Entry fees"],
     indianTouch: "Saree or lehenga photos? Bring yours, the swing staff love it.",
     featured: true,
+    photo: "swing",
     scene: "swing",
   },
   {
@@ -334,6 +347,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["1 night private pool villa", "Bed decoration", "Flower bath", "Candlelight dinner", "Floating breakfast", "Transfers"],
     indianTouch: "Full veg or Jain menu for dinner and breakfast, arranged in advance.",
+    photo: "villaSunset",
     scene: "villa",
   },
   {
@@ -358,6 +372,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car", "Temple entry and sarong", "Kecak tickets", "Dinner for two (veg or seafood)"],
     indianTouch: "Kecak is our Ramayana: kids and parents love spotting Hanuman.",
+    photo: "uluwatuCliff",
     scene: "cliff",
   },
 
@@ -385,6 +400,7 @@ export const experiences: Experience[] = [
     includes: ["Private car", "Local guide", "Offering", "Sarong and locker", "Entry fee"],
     indianTouch: "Balinese Hinduism shares Shiva, Vishnu, Brahma and the Gayatri-like Trisandhya prayer. Indians feel at home.",
     featured: true,
+    photo: "tirtaEmpul",
     scene: "water",
   },
   {
@@ -408,6 +424,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car", "Healer donation", "Offerings", "Sarong"],
     indianTouch: "Feels close to the ashirwad and puja traditions back home, done with deep respect.",
+    photo: "prayer",
     scene: "temple",
   },
   {
@@ -433,6 +450,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car for 10 hours", "Entry fees", "Sarongs", "Local temple guide at Besakih"],
     indianTouch: "Temple etiquette explained in the car: sarong, no shorts, and when women may not enter.",
+    photo: "lempuyang",
     scene: "temple",
   },
   {
@@ -458,6 +476,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car", "Local shopping guide", "Food tasting"],
     indianTouch: "Your guide speaks Bahasa with the sellers, so you get fair local prices.",
+    photo: "masks",
     scene: "market",
   },
   {
@@ -481,6 +500,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Market visit", "Cooking class", "Lunch", "Recipe card", "Transfers in Ubud"],
     indianTouch: "100% veg kitchen for the day. Jain on request.",
+    photo: "spices",
     scene: "market",
   },
 
@@ -507,6 +527,7 @@ export const experiences: Experience[] = [
     includes: ["Spa package", "Transfers in Ubud", "Tea"],
     indianTouch: "Ask for a female or male therapist, no problem.",
     featured: true,
+    photo: "petals",
     scene: "spa",
   },
   {
@@ -530,6 +551,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Couples spa package", "Transfers in Ubud"],
     indianTouch: "Book it for your last day, so you leave Bali fully relaxed.",
+    photo: "flowerBath",
     scene: "spa",
   },
   {
@@ -553,6 +575,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Yoga class", "Sound healing", "Breakfast", "Transfers in Ubud"],
     indianTouch: "Feels like home, only greener.",
+    photo: "riceHut",
     scene: "spa",
   },
 // ───────────────────────── PARTY (CANGGU) ─────────────────────────
@@ -584,6 +607,7 @@ export const experiences: Experience[] = [
     includes: ["Private car and driver up to 8 hours", "Reservation help", "Water in the car"],
     indianTouch: "Big group from India? We arrange a 14-seater so everyone arrives together.",
     featured: true,
+    photo: "poolSunset",
     scene: "party",
   },
   {
@@ -607,6 +631,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Private car and driver for 6 hours", "Venue suggestions"],
     indianTouch: "Girls' trip? Your driver is someone our team knows personally.",
+    photo: "poolParty",
     scene: "party",
   },
   {
@@ -631,6 +656,7 @@ export const experiences: Experience[] = [
     ],
     includes: ["Planning and coordination", "Introductions to local DJ, caterer and decorator"],
     indianTouch: "Bollywood playlist? Our DJs have heard that request many times.",
+    photo: "villaSunset",
     scene: "party",
   },
 ];

@@ -5,7 +5,7 @@ import { experiences, getExperience, byCategory } from "@/lib/experiences";
 import { getCategory } from "@/lib/categories";
 import { formatIdr, formatInr, getIdrPerInr, toInr } from "@/lib/currency";
 import { absoluteUrl, site, waLink } from "@/lib/site";
-import SceneArt from "@/components/SceneArt";
+import Photo from "@/components/Photo";
 import EnquiryForm from "@/components/EnquiryForm";
 import ExperienceCard from "@/components/ExperienceCard";
 import JsonLd from "@/components/JsonLd";
@@ -43,7 +43,7 @@ export default async function ExperiencePage({ params }: Props) {
   return (
     <>
       <section className="page-hero" style={{ background: cat.accent }}>
-        <SceneArt scene={xp.scene} className="art" title={xp.title} />
+        <span className="ph"><Photo k={xp.photo} priority sizes="100vw" /></span>
         <div className="container">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <Link href={`/${cat.key}`}>{cat.name}</Link> / {xp.title}

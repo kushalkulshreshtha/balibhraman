@@ -5,9 +5,7 @@ import ExperienceCard from "@/components/ExperienceCard";
 import EnquiryForm from "@/components/EnquiryForm";
 import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
-import SceneArt from "@/components/SceneArt";
-import KecakScene from "@/components/KecakScene";
-import PartyScene from "@/components/PartyScene";
+import Photo from "@/components/Photo";
 import { categories } from "@/lib/categories";
 import { experiences } from "@/lib/experiences";
 import { getIdrPerInr } from "@/lib/currency";
@@ -15,7 +13,7 @@ import { site } from "@/lib/site";
 
 export const revalidate = 43200;
 
-const catScene = { dharma: "kecak", adventure: "atv", honeymoon: "swing", culture: "temple", relax: "spa", "canggu-party": "party" } as const;
+const catPhoto = { dharma: "kecakCircle", adventure: "atv", honeymoon: "swing", culture: "lempuyang", relax: "flowerBath", "canggu-party": "poolParty" } as const;
 
 const homeFaqs = [
   { q: "Who will I be travelling with?", a: "A Balinese driver-guide from our local team in Ubud, with over 10 years in Bali tourism behind us. You get their WhatsApp before you land." },
@@ -47,18 +45,19 @@ export default async function Home() {
         <div className="container">
           <div className="usp-grid">
             <Link href="/dharma" className="usp" style={{ textDecoration: "none" }}>
-              <KecakScene />
+              <span className="ph"><Photo k="kecakFire" sizes="(max-width: 860px) 100vw, 60vw" /></span>
+              <div className="firelight" />
               <div className="inner">
-                <p className="eyebrow" style={{ color: "#ffd68a" }}>🕉️ Only with BaliBhraman</p>
+                <p className="eyebrow" style={{ color: "#ffd68a" }}>Only with BaliBhraman</p>
                 <h2 style={{ color: "#fff" }}>Dharma Yatra: live Bali&apos;s Hindu soul</h2>
                 <p>Ramayana Kecak at Uluwatu, melukat at Tirta Empul, and praying beside a Balinese family at their village temple.</p>
                 <span className="btn btn-primary">Explore Dharma →</span>
               </div>
             </Link>
             <Link href="/canggu-party" className="usp" style={{ textDecoration: "none" }}>
-              <PartyScene />
+              <span className="ph"><Photo k="poolSunset" sizes="(max-width: 860px) 100vw, 40vw" /></span>
               <div className="inner">
-                <p className="eyebrow" style={{ color: "#ffd68a" }}>🎉 Canggu after dark</p>
+                <p className="eyebrow" style={{ color: "#ffd68a" }}>Canggu after dark</p>
                 <h2 style={{ color: "#fff" }}>Din mein dharma, raat mein party</h2>
                 <p>Beach club sunsets, nightlife with a safe ride home, villa pool parties.</p>
                 <span className="btn btn-ghost">See Canggu parties →</span>
@@ -76,8 +75,7 @@ export default async function Home() {
           <div className="cats">
             {categories.map((c) => (
               <Link key={c.key} href={`/${c.key}`} className="cat" style={{ background: c.accent }}>
-                <SceneArt scene={catScene[c.key]} className="art" title={c.name} />
-                <span style={{ fontSize: "1.8rem" }}>{c.emoji}</span>
+                <span className="ph"><Photo k={catPhoto[c.key]} /></span>
                 <h3>{c.name}</h3>
                 <p>{c.hinglish}</p>
               </Link>
@@ -151,11 +149,12 @@ export default async function Home() {
 
       <section className="section">
         <div className="container story">
-          <div className="portrait">
+          <div className="portrait" style={{ position: "relative", overflow: "hidden", isolation: "isolate", alignItems: "end" }}>
+            <span className="ph"><Photo k="offerings" sizes="(max-width: 860px) 100vw, 50vw" /></span>
+            <div style={{ background: "linear-gradient(transparent, rgba(0,0,0,.6))", position: "absolute", inset: 0, zIndex: -1 }} />
             <div>
-              <p style={{ fontSize: "3rem", margin: 0 }}>🙏</p>
-              <p className="display" style={{ fontSize: "1.6rem", margin: ".4rem 0" }}>Meet our local team</p>
-              <p style={{ opacity: 0.85 }}>Drivers, guides and friends from Ubud. (Real photos coming soon.)</p>
+                            <p className="display" style={{ fontSize: "1.6rem", margin: ".4rem 0" }}>Meet our local team</p>
+              <p style={{ opacity: 0.85 }}>Drivers, guides and friends from Ubud.</p>
             </div>
           </div>
           <Reveal>

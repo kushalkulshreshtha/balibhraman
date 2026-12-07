@@ -8,10 +8,8 @@ import ExperienceCard from "@/components/ExperienceCard";
 import EnquiryForm from "@/components/EnquiryForm";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
-import SceneArt from "@/components/SceneArt";
+import Photo from "@/components/Photo";
 import AtvRoute from "@/components/AtvRoute";
-import KecakScene from "@/components/KecakScene";
-import PartyScene from "@/components/PartyScene";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 43200;
@@ -34,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const heroScene = { dharma: "kecak", adventure: "batur", honeymoon: "villa", culture: "temple", relax: "spa", "canggu-party": "party" } as const;
+const heroPhoto = { dharma: "kecakTorches", adventure: "atv", honeymoon: "baturSunrise", culture: "lempuyang", relax: "petals", "canggu-party": "poolParty" } as const;
 
 const parallels = [
   { india: "Gayatri Mantra", bali: "Puja Trisandhya", note: "Balinese pray three times a day, and the prayer opens with the Gayatri Mantra." },
@@ -57,10 +55,29 @@ export default async function CategoryPage({ params }: Props) {
     <>
       {c.key === "dharma" || c.key === "canggu-party" ? (
         <section className="motion-hero">
-          {c.key === "dharma" ? <KecakScene /> : <PartyScene />}
+          <span className="ph"><Photo k={heroPhoto[c.key]} priority sizes="100vw" /></span>
+          {c.key === "dharma" ? (
+            <>
+              <div className="firelight" />
+              <div className="embers">
+                {Array.from({ length: 22 }, (_, i) => (
+                  <i key={i} style={{ left: `${30 + ((i * 37) % 45)}%`, animationDelay: `${(i * 0.45) % 7}s`, animationDuration: `${4 + (i % 4)}s`, ["--dx" as string]: `${(i % 2 ? 1 : -1) * (20 + i * 3)}px` }} />
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="beams"><i /><i /><i /></div>
+              <div className="embers bokeh">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <i key={i} style={{ left: `${(i * 29) % 95}%`, top: `${(i * 41) % 70}%`, width: `${20 + (i % 4) * 14}px`, height: `${20 + (i % 4) * 14}px`, animationDelay: `${(i * 0.7) % 5}s` }} />
+                ))}
+              </div>
+            </>
+          )}
           <div className="container">
             <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / {c.name}</nav>
-            <p className="eyebrow" style={{ color: "#ffd68a" }}>{c.emoji} {c.key === "dharma" ? "Our signature experience" : "Canggu after dark"}</p>
+            <p className="eyebrow" style={{ color: "#ffd68a" }}>{c.key === "dharma" ? "Our signature experience" : "Canggu after dark"}</p>
             <h1>{c.h1}</h1>
             <p className="lead hinglish" style={{ color: "#fff" }}>{c.hinglish}</p>
             <a className="btn btn-primary" href="#plan">{c.key === "dharma" ? "Plan my Dharma Yatra" : "Plan our party trip"}</a>
@@ -68,10 +85,10 @@ export default async function CategoryPage({ params }: Props) {
         </section>
       ) : (
       <section className="page-hero" style={{ background: c.accent }}>
-          <SceneArt scene={heroScene[c.key]} className="art" title={c.name} />
+          <span className="ph"><Photo k={heroPhoto[c.key]} priority sizes="100vw" /></span>
           <div className="container">
             <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / {c.name}</nav>
-            <p className="eyebrow" style={{ color: "#ffd68a" }}>{c.emoji} {c.name} in Bali</p>
+            <p className="eyebrow" style={{ color: "#ffd68a" }}>{c.name} in Bali</p>
             <h1>{c.h1}</h1>
             <p className="lead hinglish" style={{ color: "#fff" }}>{c.hinglish}</p>
             <a className="btn btn-primary" href="#plan">Get a free plan</a>
