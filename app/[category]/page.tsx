@@ -128,7 +128,7 @@ export default async function CategoryPage({ params }: Props) {
             <h2>{t.tiers}</h2>
             <p className="lead" style={{ marginInline: "auto" }}>One honest ₹ total, no hidden &ldquo;per person on twin sharing&rdquo; maths. Flip the switch to see prices with or without the hotel.</p>
           </div>
-          <PackageTiers tiers={tiers} theme={c.name} rate={rate} baseName={themeBase[c.key] === "canggu" ? "Canggu" : "Ubud"} />
+          <PackageTiers tiers={tiers} theme={c.name} rate={rate} base={themeBase[c.key]} />
         </div>
       </section>
 
@@ -183,7 +183,7 @@ export default async function CategoryPage({ params }: Props) {
             <h2>{t.builder}</h2>
             <p className="lead" style={{ marginInline: "auto" }}>Add or remove experiences, pick your stay and see the price change live. Send it to our executive on WhatsApp in one tap.</p>
           </div>
-          <TripBuilder all={builderXps} themeKey={c.key} themeName={c.name} initial={signature.slugs} initialStay={signature.stay} rate={rate} />
+          <TripBuilder all={builderXps} themeKey={c.key} themeName={c.name} initial={signature.slugs} initialStay={signature.stay} rate={rate} base={themeBase[c.key]} />
         </div>
       </section>
 
@@ -233,7 +233,7 @@ export default async function CategoryPage({ params }: Props) {
             },
             ...tiers.map((tier) => {
               const xs = tier.slugs.map(getExperience).filter(Boolean) as Experience[];
-              const tot = computeTrip({ xps: xs, travellers: 2, stay: tier.stay, airport: true });
+              const tot = computeTrip({ xps: xs, travellers: 2, stay: tier.stay, airport: true, base: themeBase[c.key] });
               return {
                 "@type": "TouristTrip",
                 name: `Bali ${c.name} ${tier.name} package: ${tier.tagline}`,

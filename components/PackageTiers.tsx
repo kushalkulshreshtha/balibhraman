@@ -1,5 +1,5 @@
 import type { Tier } from "@/lib/packages";
-import { stays, computeTrip } from "@/lib/pricing";
+import { staysFor, computeTrip, type Base } from "@/lib/pricing";
 import { getExperience, type Experience } from "@/lib/experiences";
 import { formatInr, toInr } from "@/lib/currency";
 import { waLink } from "@/lib/site";
@@ -7,12 +7,14 @@ import CustomiseButton from "./CustomiseButton";
 import HotelToggle from "./HotelToggle";
 import PlanLink from "./PlanLink";
 
-export default function PackageTiers({ tiers, theme, rate, baseName }: { tiers: Tier[]; theme: string; rate: number; baseName: string }) {
+export default function PackageTiers({ tiers, theme, rate, base }: { tiers: Tier[]; theme: string; rate: number; base: Base }) {
+  const stays = staysFor(base);
+  const baseName = base === "canggu" ? "Canggu" : "Ubud";
   return (
     <HotelToggle>
     <div className="tiers">
       {tiers.map((t) => {
-        const tot = computeTrip({ xps: t.slugs.map(getExperience).filter(Boolean) as Experience[], travellers: 2, stay: t.stay, airport: true });
+        const tot = computeTrip({ xps: t.slugs.map(getExperience).filter(Boolean) as Experience[], travellers: 2, stay: t.stay, airport: true, base });
         const inr = toInr(tot.total, rate);
         const bare = computeTrip({ xps: tot.xps, travellers: 2, stay: "none", airport: true });
         const inrBare = toInr(bare.total, rate);
@@ -39,7 +41,7 @@ export default function PackageTiers({ tiers, theme, rate, baseName }: { tiers: 
         );
       })}
     </div>
-    <p className="tiers-note">Hotel prices are estimates from our partner hotels in {baseName}. Hotels need an advance to hold your room; experiences are paid in Bali.</p>
+    <p className="tiers-note">Hotel prices are estimates for {baseName}; our team confirms the exact hotel and rate. Hotels need an advance to hold your room; experiences are paid in Bali.</p>
     </HotelToggle>
   );
 }

@@ -34,6 +34,6 @@ export const packages: Record<CategoryKey, Tier[]> = {
   "canggu-party": [
     { name: "Classic", tagline: "Weekend in Canggu", stay: "comfort", slugs: ["canggu-beach-club-sunset-party", "canggu-nightlife-safe-ride"], perks: ["Driver on standby", "Club picks for your crowd"] },
     { name: "Signature", tagline: "Bachelor or birthday trip", stay: "pool", slugs: ["canggu-beach-club-sunset-party", "canggu-nightlife-safe-ride", "private-villa-pool-party", "nusa-penida-day-trip"], perks: ["Villa party with DJ and veg catering", "Group transport"] },
-    { name: "Luxe", tagline: "Party, then recover in style", stay: "luxe", slugs: ["canggu-beach-club-sunset-party", "canggu-nightlife-safe-ride", "private-villa-pool-party", "nusa-penida-day-trip", "balinese-massage-flower-bath"], perks: ["Luxury villa", "Recovery spa day"] },
+    { name: "Luxe", tagline: "Party, then recover in style", stay: "luxe", slugs: ["canggu-beach-club-sunset-party", "canggu-nightlife-safe-ride", "private-villa-pool-party", "nusa-penida-day-trip", "balinese-massage-flower-bath"], perks: ["Beachfront resort", "Recovery spa day"] },
   ],
 };

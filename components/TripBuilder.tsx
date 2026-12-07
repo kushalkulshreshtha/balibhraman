@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { computeTrip, stays, type StayLevel, type PricedXp } from "@/lib/pricing";
+import { computeTrip, staysFor, type Base, type StayLevel, type PricedXp } from "@/lib/pricing";
 import { site } from "@/lib/site";
 
 export type BuilderXp = PricedXp & { duration: string; category: string };
@@ -16,6 +16,7 @@ export default function TripBuilder({
   initial,
   initialStay,
   rate,
+  base = "ubud",
 }: {
   all: BuilderXp[];
   themeKey: string;
@@ -23,7 +24,9 @@ export default function TripBuilder({
   initial: string[];
   initialStay: StayLevel;
   rate: number;
+  base?: Base;
 }) {
+  const stays = staysFor(base);
   const [picked, setPicked] = useState<string[]>(initial);
   const [travellers, setTravellers] = useState(2);
   const [stay, setStay] = useState<StayLevel>(initialStay);
@@ -43,7 +46,7 @@ export default function TripBuilder({
 
   const bySlug = useMemo(() => new Map(all.map((x) => [x.slug, x])), [all]);
   const xps = picked.map((s) => bySlug.get(s)).filter(Boolean) as BuilderXp[];
-  const trip = computeTrip({ xps, travellers, stay, airport });
+  const trip = computeTrip({ xps, travellers, stay, airport, base });
   const inr = toInr(trip.total, rate);
 
   const theme = all.filter((x) => x.category === themeKey);
